@@ -5,6 +5,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ClosingBanner from '../components/ClosingBanner.astro';
 import { FULL_ADDRESS, SITE } from '../config/site';
 import bookPhoto from '../assets/raul-cabrera-por-que.jpg';
+import consultaPhoto from '../assets/raul-cabrera-consulta.webp';
 
 const crumbs = [
   { name: 'Inicio', path: '/' },
@@ -190,7 +191,13 @@ const steps = [
     </div>
   </section>
 
-  <ClosingBanner location="sobre-raul" />
+  <ClosingBanner
+    location="sobre-raul"
+    tone="light"
+    photo={consultaPhoto}
+    photoAlt="Manos de Raúl Cabrera y de un cliente sobre la mesa durante una consulta"
+    photoPosition={{ mobile: '80% bottom', desktop: '82% center' }}
+  />
 </BaseLayout>
 
 <style>

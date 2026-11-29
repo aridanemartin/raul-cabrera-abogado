@@ -15,8 +15,14 @@ html {
   text-size-adjust: 100%;
 }
 
+/* En pantallas más altas que la página, <main> se estira para que el pie quede abajo del todo y no
+   asome una franja blanca debajo. Los hijos fijos o absolutos (barra de contacto, cookies, enlace
+   de salto) quedan fuera del flujo y no cuentan. */
 body {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -206,6 +212,20 @@ html:not(.js) [data-requires-js] {
 /* Una banda a todo lo ancho que cierra la página va pegada al pie, sin el margen que el pie deja normalmente. */
 main:has(> .joins-footer:last-child) + .site-footer {
   margin-top: 0;
+}
+
+body > main {
+  flex-grow: 1;
+}
+
+/* Y, si sobra alto, es esa banda la que crece, para que su color llegue hasta el pie. */
+main:has(> .joins-footer:last-child) {
+  display: flex;
+  flex-direction: column;
+}
+
+main > .joins-footer:last-child {
+  flex-grow: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
