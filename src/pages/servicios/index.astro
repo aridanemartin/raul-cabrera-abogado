@@ -4,8 +4,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import ClosingBanner from '../../components/ClosingBanner.astro';
+import consultaPhoto from '../../assets/raul-cabrera-consulta.webp';
+import { SERVICE_ICONS } from '../../lib/service-icons';
+import { DEFAULT_WHATSAPP_TEXT, buildWhatsAppUrl } from '../../lib/whatsapp';
 
-const services = (await getCollection('servicios')).sort((a, b) => a.data.order - b.data.order);
+// El primero (asistencia al detenido) es el más urgente: va destacado en una banda oscura con
+// WhatsApp a mano. El resto, en tarjetas con su icono y la frase corta de la portada.
+const [featured, ...services] = (await getCollection('servicios')).sort((a, b) => a.data.order - b.data.order);
+const featuredHref = `/servicios/${featured.id}/`;
 const crumbs = [
   { name: 'Inicio', path: '/' },
   { name: 'Servicios', path: '/servicios/' },
@@ -25,19 +31,40 @@ const crumbs = [
       parece a la tuya: en cada página te explico qué puede pasar y cómo lo trabajaríamos.
     </p>
     <div class="grid">
+      <article class="featured">
+        <div class="featured-text">
+          <p class="tag">Si te acaban de detener</p>
+          <h2><a href={featuredHref}>{featured.data.cardTitle}</a></h2>
+          <p>{featured.data.summary}</p>
+        </div>
+        <div class="featured-actions">
+          <a class="btn btn--primary" href={buildWhatsAppUrl(DEFAULT_WHATSAPP_TEXT)} data-lead="whatsapp" data-lead-location="servicios-destacado">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5Z"></path></svg>
+            Escríbeme por WhatsApp
+          </a>
+          <a class="btn btn--outline" href={featuredHref}>Ver el servicio <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
       {
         services.map((service) => (
           <ServiceCard
             title={service.data.cardTitle}
-            summary={service.data.summary}
+            summary={service.data.cardHook}
             href={`/servicios/${service.id}/`}
             headingLevel="h2"
+            icon={SERVICE_ICONS[service.id]}
           />
         ))
       }
     </div>
   </div>
-  <ClosingBanner location="servicios" />
+  <ClosingBanner
+    location="servicios"
+    tone="light"
+    photo={consultaPhoto}
+    photoAlt="Manos de Raúl Cabrera y de un cliente sobre la mesa durante una consulta"
+    photoPosition={{ mobile: '80% bottom', desktop: '82% center' }}
+  />
 </BaseLayout>
 
 <style>
@@ -59,9 +86,82 @@ const crumbs = [
     gap: var(--space-4);
   }
 
+  /* Banda oscura del servicio urgente: ocupa toda la fila de la rejilla. */
+  .featured {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-6) var(--space-5);
+    background: var(--color-ink);
+    border-radius: 16px;
+    color: #fff;
+  }
+
+  .featured-text {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .tag {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 10%);
+    color: #e6eef0;
+    font-size: var(--step--1);
+    font-weight: 700;
+  }
+
+  .tag::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #5ee0c0;
+  }
+
+  .featured h2 a {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .featured h2 a:hover {
+    text-decoration: underline;
+  }
+
+  .featured-text p:not(.tag) {
+    max-width: var(--measure);
+    color: #e6eef0;
+  }
+
+  .featured-actions {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .btn--outline {
+    color: #fff;
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 75%);
+  }
+
+  .btn--outline:hover {
+    background: rgb(255 255 255 / 10%);
+    color: #fff;
+  }
+
   @media (min-width: 768px) {
     .grid {
       grid-template-columns: repeat(2, 1fr);
+    }
+
+    .featured {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-7);
+      padding: var(--space-7);
     }
   }
 

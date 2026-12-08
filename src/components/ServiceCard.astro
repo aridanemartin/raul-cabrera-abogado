@@ -4,12 +4,21 @@ interface Props {
   summary: string;
   href: string;
   headingLevel?: 'h2' | 'h3';
+  /** Trazos SVG (24×24) del icono del servicio; sin él, la tarjeta va sin icono. */
+  icon?: string;
 }
 
-const { title, summary, href, headingLevel: Heading = 'h3' } = Astro.props;
+const { title, summary, href, headingLevel: Heading = 'h3', icon } = Astro.props;
 ---
 
 <article class="card">
+  {
+    icon && (
+      <span class="icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icon} />
+      </span>
+    )
+  }
   <Heading class="card-title"><a href={href}>{title}</a></Heading>
   <p>{summary}</p>
   <span class="more" aria-hidden="true">Leer más →</span>
@@ -32,6 +41,17 @@ const { title, summary, href, headingLevel: Heading = 'h3' } = Astro.props;
   .card:hover,
   .card:focus-within {
     border-color: var(--color-accent);
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: var(--space-2);
+    border-radius: 10px;
+    background: var(--color-surface);
+    color: var(--color-accent-strong);
   }
 
   .card-title {
