@@ -3,6 +3,16 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/blog/juicio-rapido/",
+      "destination": "/servicios/asistencia-detenido-investigado/",
+      "statusCode": 301
+    },
+    {
+      "source": "/juicio-rapido/",
+      "destination": "/servicios/asistencia-detenido-investigado/",
+      "statusCode": 301
+    },
+    {
       "source": "/sobre-mi/",
       "destination": "/sobre-raul/",
       "statusCode": 301
@@ -54,7 +64,7 @@
     },
     {
       "source": "/servicio/revision-de-sentencias/",
-      "destination": "/servicios/recursos-antecedentes/",
+      "destination": "/servicios/",
       "statusCode": 301
     },
     {
@@ -80,6 +90,11 @@
     {
       "source": "/te-han-detenido/",
       "destination": "/blog/te-han-detenido/",
+      "statusCode": 301
+    },
+    {
+      "source": "/servicios/recursos-antecedentes/",
+      "destination": "/servicios/",
       "statusCode": 301
     }
   ],

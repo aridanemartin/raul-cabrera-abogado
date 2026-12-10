@@ -5,6 +5,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Faq from '../components/Faq.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import UrgencyCard from '../components/UrgencyCard.astro';
+import { CAUSA_WHATSAPP_TEXT } from '../lib/whatsapp';
 
 interface Props {
   service: CollectionEntry<'servicios'>;
@@ -26,10 +27,35 @@ const crumbs = [
       <Breadcrumbs items={crumbs} />
       <h1>{data.h1}</h1>
       <p class="summary">{data.summary}</p>
+      {
+        data.entradas && (
+          <nav class="entradas" aria-label="Elige tu situación">
+            {data.entradas.map((entrada) => (
+              <a class="entrada" href={`#${entrada.lado}`}>
+                <strong>{entrada.titulo}</strong>
+                <span>{entrada.resumen}</span>
+                <span class="entrada-more" aria-hidden="true">Leer esta parte ↓</span>
+              </a>
+            ))}
+          </nav>
+        )
+      }
     </header>
 
     <aside class="side">
-      <UrgencyCard location="pagina" title="Cuéntame qué ha pasado" />
+      {
+        data.tipo === 'compleja' ? (
+          <UrgencyCard
+            location="pagina"
+            label="Contacto"
+            title="Exponme tu caso"
+            message={CAUSA_WHATSAPP_TEXT}
+            buttonLabel="Cuéntame tu caso por WhatsApp"
+          />
+        ) : (
+          <UrgencyCard location="pagina" title="Exponme tu caso" />
+        )
+      }
     </aside>
 
     <div class="body prose" data-service-body>
@@ -37,7 +63,8 @@ const crumbs = [
     </div>
 
     <div class="extra">
-      <Faq items={data.faqs} />
+      {data.faqs.length > 0 && <Faq items={data.faqs} />}
+      {data.entradas?.map((entrada) => <Faq items={entrada.faqs} title={`Preguntas frecuentes: ${entrada.titulo.toLowerCase()}`} id={`faq-${entrada.lado}`} />)}
       <section class="refs" aria-labelledby="normas-citadas">
         <h2 id="normas-citadas">Normas citadas</h2>
         <ul>
@@ -87,6 +114,48 @@ const crumbs = [
 
   .side {
     grid-area: side;
+  }
+
+  /* Las dos entradas de un área de doble lado: cada una lleva a su mitad de la página. */
+  .entradas {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--measure);
+  }
+
+  .entrada {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .entrada:hover {
+    border-color: currentColor;
+  }
+
+  .entrada span {
+    color: var(--color-muted);
+  }
+
+  .entrada .entrada-more {
+    color: var(--color-ink);
+    font-weight: 700;
+    font-size: var(--step--1);
+  }
+
+  /* El salto a cada mitad no debe quedar pegado al borde superior. */
+  .body :global(h2[id]) {
+    scroll-margin-top: var(--space-5);
+  }
+
+  @media (min-width: 600px) {
+    .entradas {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
   .body {

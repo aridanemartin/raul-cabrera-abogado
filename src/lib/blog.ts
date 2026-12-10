@@ -3,11 +3,12 @@
 
 export const CLUSTERS = {
   detenido: 'Detenciones y comisaría',
-  'juicio-rapido': 'Juicios rápidos',
+  citaciones: 'Citaciones a declarar',
   violencia: 'Violencia de género y doméstica',
   'delitos-leves': 'Lesiones, amenazas y delitos leves',
   sentencia: 'Sentencias, recursos y antecedentes',
   extranjeros: 'Personas extranjeras y derecho penal',
+  'justicia-gratuita': 'Turno de oficio y justicia gratuita',
 } as const;
 
 export type Cluster = keyof typeof CLUSTERS;

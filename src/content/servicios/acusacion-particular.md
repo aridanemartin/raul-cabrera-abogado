@@ -1,17 +1,17 @@
 ---
 title: 'Acusación particular para víctimas en Las Palmas | Raúl Cabrera'
-description: 'Si has sido víctima de un delito, puedes personarte en el proceso con tu abogado para acusar y reclamar una indemnización. Te explico cuándo y cómo hacerlo.'
+description: 'Si has sido víctima de un delito, puedes personarte en el proceso con tu abogado para acusar y reclamar una indemnización. Cuándo y cómo hacerlo.'
 h1: 'Acusación particular: tus derechos como víctima'
 cardTitle: 'Acusación particular'
 summary: 'Si has sufrido un delito, no tienes por qué quedarte al margen del proceso. Como acusación particular eres parte: puedes proponer pruebas, acusar y reclamar la indemnización que te corresponde, con tu propio abogado.'
 cardHook: 'Si eres la víctima: acusar y reclamar tu indemnización.'
-order: 5
+order: 8
 legalRefs:
   - label: 'Ley de Enjuiciamiento Criminal, artículo 109 (información a la víctima)'
     url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1882-6036#a109'
   - label: 'Ley de Enjuiciamiento Criminal, artículo 110 (personarse en la causa)'
     url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1882-6036#a110'
-  - label: 'Ley de Enjuiciamiento Criminal, artículo 800 (juicio rápido)'
+  - label: 'Ley de Enjuiciamiento Criminal, artículo 800 (diligencias urgentes)'
     url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1882-6036#as800'
   - label: 'Ley de Enjuiciamiento Criminal, artículo 801 (conformidad)'
     url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1882-6036#as801'
@@ -45,7 +45,7 @@ Cuando alguien comete un delito contra ti, el fiscal acusa en nombre de la socie
 
 Ser acusación particular cambia tu papel en el proceso. Algunos ejemplos concretos:
 
-- **En un juicio rápido**, basta con que el fiscal o la acusación particular pidan abrir el juicio oral para que el juez tenga que pronunciarse sobre ello ([art. 800.1][lecrim800]). Tu acusación tiene un plazo de dos días para presentar su escrito ([art. 800.4][lecrim800]).
+- **En el procedimiento de diligencias urgentes**, basta con que el fiscal o la acusación particular pidan abrir el juicio oral para que el juez tenga que pronunciarse sobre ello ([art. 800.1][lecrim800]). Tu acusación tiene un plazo de dos días para presentar su escrito ([art. 800.4][lecrim800]).
 - **En los acuerdos de conformidad**, tu presencia cuenta: si hay acusación particular, el acusado que quiera conformarse tiene que hacerlo con la más grave de las acusaciones ([art. 801.5][lecrim801]).
 - **Durante el proceso**, tu abogado puede proponer pruebas, interrogar a testigos y peritos, pedir medidas de protección y recurrir las decisiones que te perjudiquen.
 - **En la sentencia**, defiende la indemnización que te corresponde por las lesiones, los daños o el perjuicio sufrido.
@@ -64,17 +64,17 @@ Para que el juez la conceda, hay que acreditarla. Por eso guardar facturas, info
 
 ## Cómo lo trabajo
 
-1. **Me cuentas qué ha pasado.** Por WhatsApp o por teléfono, con lo que tengas: la denuncia, partes médicos, mensajes o fotos.
+1. **Me expones lo ocurrido.** Por WhatsApp o por teléfono, con la documentación de que dispongas: la denuncia, partes médicos, mensajes o fotos.
 2. **Reviso la causa.** Compruebo en qué fase está y si estamos a tiempo de personarnos como parte o de adherirnos a la acusación.
 3. **Me persono en tu nombre** y pido las pruebas y las medidas de protección que hagan falta.
 4. **Calculamos la indemnización.** Reunimos facturas, informes médicos y cualquier documento que acredite el daño.
-5. **Te acompaño** en tu declaración y en el juicio, y te explico cada paso para que no afrontes el proceso sin apoyo.
+5. **Asistencia en la declaración y en el juicio.** Te mantengo informado de cada resolución y de las decisiones que haya que tomar.
 
 ## En Las Palmas
 
 Llevo acusaciones particulares en los juzgados de Las Palmas de Gran Canaria y del resto de las islas: lesiones, amenazas, delitos contra la seguridad vial con víctimas y otros delitos en los que has sufrido un daño.
 
-Si no sabes si estás a tiempo de personarte, escríbeme con la fecha de la denuncia y el juzgado que lleva el caso. Lo comprobamos enseguida.
+Si no sabes si estás a tiempo de personarte, escríbeme con la fecha de la denuncia y el juzgado que lleva el caso. Lo comprobaré de inmediato.
 
 [cp110]: https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a110
 [lecrim109]: https://www.boe.es/buscar/act.php?id=BOE-A-1882-6036#a109

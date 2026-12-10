@@ -3,9 +3,10 @@ title: 'Defensa en violencia de género en Las Palmas | Raúl Cabrera'
 description: 'Si te han denunciado por violencia de género o doméstica en Las Palmas: qué delitos y penas prevé la ley, qué es una orden de alejamiento y cómo te defiendo.'
 h1: 'Defensa en casos de violencia de género y doméstica'
 cardTitle: 'Violencia de género y doméstica'
-summary: 'Si te han denunciado o detenido por violencia de género o doméstica, lo más urgente es la primera declaración y las medidas que se pidan en el juzgado de guardia, como una orden de alejamiento. Te explico qué puede pasar y defiendo tus derechos desde el primer momento.'
+summary: 'Si te han denunciado o detenido por violencia de género o doméstica, lo más urgente es la primera declaración y las medidas que se pidan en el juzgado de guardia, como una orden de alejamiento. Desde la primera actuación, la defensa se centra en tus derechos y en las medidas que puedan acordarse.'
 cardHook: 'Primera declaración y orden de alejamiento en el juzgado de guardia.'
-order: 3
+order: 5
+tipo: urgente
 legalRefs:
   - label: 'Constitución Española, artículo 24 (derecho de defensa y presunción de inocencia)'
     url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a24'
@@ -25,7 +26,7 @@ legalRefs:
     url: 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-1261'
 faqs:
   - q: '¿Qué pasa después de una denuncia por violencia de género?'
-    a: 'Lo habitual es que la policía haga un atestado y que el asunto llegue al juzgado de guardia por la vía del juicio rápido, que la ley prevé para estos delitos. Allí declaras con tu abogado y el juez decide si adopta medidas cautelares.'
+    a: 'Lo habitual es que la policía haga un atestado y que el asunto llegue al juzgado de guardia por el procedimiento de diligencias urgentes, que la ley prevé para estos delitos. Allí declaras con tu abogado y el juez decide si adopta medidas cautelares.'
   - q: '¿Qué es una orden de alejamiento?'
     a: 'Es la prohibición de acercarte a una persona, a su casa o a su trabajo, o de comunicarte con ella por cualquier medio. Puede imponerse como medida cautelar mientras dura el proceso o como pena en la sentencia.'
   - q: '¿Puedo ver a mis hijos si hay una orden de alejamiento?'
@@ -38,10 +39,10 @@ faqs:
 
 ## En pocas palabras
 
-Una denuncia por violencia de género o doméstica pone en marcha un proceso rápido. Esto es lo que conviene saber desde el primer momento:
+Una denuncia por violencia de género o doméstica pone en marcha un procedimiento urgente. Esto es lo que conviene saber desde el primer momento:
 
 - **Tienes derecho a defenderte.** La Constitución reconoce a toda persona acusada la presunción de inocencia, la asistencia de abogado y el derecho a no declarar contra sí misma ([art. 24 de la Constitución][ce24]).
-- **Suele ir por juicio rápido.** La ley prevé esa vía para las lesiones, coacciones, amenazas y la violencia habitual dentro de la pareja o la familia ([art. 795 de la Ley de Enjuiciamiento Criminal][lecrim795]).
+- **Suele tramitarse por diligencias urgentes.** La ley prevé esa vía para las lesiones, coacciones, amenazas y la violencia habitual dentro de la pareja o la familia ([art. 795 de la Ley de Enjuiciamiento Criminal][lecrim795]).
 - **El juez puede adoptar medidas cautelares**, como prohibirte acercarte o comunicarte con la otra persona, o dictar una orden de protección ([arts. 544 bis][lecrim544bis] y [544 ter][lecrim544ter]).
 - **Incumplir esas medidas es delito**, castigado con prisión de seis meses a un año ([art. 468.2 del Código Penal][cp468]).
 
@@ -58,10 +59,10 @@ Si hay condena por estos delitos, la **prohibición de acercarse a la víctima**
 
 ## Cómo lo trabajo
 
-1. **Primera declaración.** Hablamos a solas antes de que declares, en comisaría o en el juzgado de guardia. Te explico qué te atribuyen y qué consecuencias tiene declarar o guardar silencio.
+1. **Primera declaración.** Hablamos a solas antes de que declares, en comisaría o en el juzgado de guardia. Analizamos qué te atribuyen y qué consecuencias tiene declarar o guardar silencio.
 2. **Medidas cautelares.** La ley solo permite el alejamiento cautelar cuando es estrictamente necesario para proteger a la víctima o evitar que se repitan los hechos, y obliga a tener en cuenta tu situación económica, tu salud, tu familia y tu trabajo ([art. 544 bis][lecrim544bis]). Defiendo que cualquier medida sea proporcionada.
 3. **Conformidad o juicio.** Revisamos las pruebas: mensajes, partes médicos, testigos. Con esa información decides si te interesa un acuerdo o ir a juicio.
-4. **Hijos y vivienda.** Te explico cómo afecta cada medida a tu día a día y qué se puede pedir.
+4. **Hijos y vivienda.** Valoramos cómo afecta cada medida a tu situación familiar y qué puede solicitarse.
 5. **Cumplir mientras tanto.** Te ayudo a entender exactamente qué te prohíbe la resolución, porque incumplirla agrava mucho tu situación.
 
 ## En Las Palmas

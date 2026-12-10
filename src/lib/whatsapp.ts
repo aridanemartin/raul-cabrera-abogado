@@ -2,13 +2,18 @@ import { WHATSAPP_NUMBER } from '../config/whatsapp';
 
 export const DEFAULT_WHATSAPP_TEXT = 'Hola Raúl, te escribo desde tu web.';
 
+// Para quien llega con una causa compleja: Raúl ve en la notificación que no es una guardia.
+export const CAUSA_WHATSAPP_TEXT = 'Hola Raúl, tengo una causa abierta y quería contártela.';
+
 export const ASUNTOS: readonly string[] = [
-  'Detención o citación como investigado',
-  'Juicio rápido, alcoholemia o tráfico',
+  'Detención o citación a declarar',
+  'Estafa o delito económico',
+  'Tráfico de drogas',
+  'Delito contra la libertad sexual',
   'Violencia de género o doméstica',
-  'Lesiones, amenazas o delito leve',
+  'Lesiones o agresión',
+  'Alcoholemia o delito de tráfico',
   'Soy víctima y quiero personarme',
-  'Recurso o antecedentes penales',
   'Otro asunto',
 ];
 

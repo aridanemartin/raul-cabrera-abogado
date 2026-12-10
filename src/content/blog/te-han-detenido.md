@@ -3,7 +3,9 @@ title: '¿Te han detenido en Las Palmas? Qué hacer ahora | Raúl Cabrera'
 description: 'Si te han detenido en Las Palmas o han detenido a un familiar: qué derechos tienes, cuánto puede durar la detención y qué hacer ahora mismo.'
 h1: '¿Te han detenido? Qué hacer ahora'
 lead: 'Tienes derechos desde el primer minuto y la detención tiene un límite de tiempo. Esto es lo que tienes que saber ahora mismo, tanto si estás detenido como si lo está alguien de tu familia.'
-urgencyTitle: 'Escríbeme ahora y empiezo a moverme'
+urgencyTitle: 'Contacta conmigo ahora y me pondré en marcha de inmediato'
+image: '../../assets/blog-te-han-detenido.webp'
+imageAlt: 'Sala de consulta jurídica preparada para recibir a un cliente'
 datePublished: 2026-11-11
 cluster: 'detenido'
 ---
@@ -37,13 +39,13 @@ Todos estos derechos están en el [artículo 520 de la Ley de Enjuiciamiento Cri
 
 ## Si el detenido es un familiar
 
-Escríbeme por WhatsApp con lo que sepas: el nombre completo, dónde lo han detenido y, si lo sabes, en qué comisaría o cuartel está y por qué. Con eso puedo empezar. Si la persona detenida pide que la asista yo, la policía lo comunica al Colegio y me avisan.
+Escríbeme por WhatsApp con lo que sepas: el nombre completo, dónde lo han detenido y, si lo sabes, en qué comisaría o cuartel está y por qué. Con esos datos puedo comenzar a actuar. Si la persona detenida pide que la asista yo, la policía lo comunica al Colegio y me avisan.
 
 ## Qué pasa después
 
-Al terminar en comisaría, la policía puede dejarte en libertad con una citación o llevarte ante el juzgado de guardia. Muchos delitos sencillos, como los de tráfico, el hurto o las lesiones y amenazas dentro de la familia, se juzgan por la vía del [juicio rápido](/blog/juicio-rapido/) ([artículo 795 de la Ley de Enjuiciamiento Criminal][lecrim795]), a veces en el mismo día.
+Al terminar en comisaría, la policía puede dejarte en libertad con una citación o llevarte ante el juzgado de guardia. Muchos delitos sencillos, como los de tráfico, el hurto o las lesiones y amenazas dentro de la familia, se tramitan por el procedimiento de diligencias urgentes ante el juzgado de guardia ([artículo 795 de la Ley de Enjuiciamiento Criminal][lecrim795]), a veces en el mismo día.
 
-Te lo explico con más detalle en la página de [asistencia al detenido e investigado](/servicios/asistencia-detenido-investigado/).
+Encontrarás más detalle en la página de [asistencia al detenido e investigado](/servicios/asistencia-detenido-investigado/).
 
 [ce17]: https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a17
 [lecrim520]: https://www.boe.es/buscar/act.php?id=BOE-A-1882-6036#a520

@@ -20,13 +20,18 @@ const MAP: Record<string, string> = {
   '/servicio/delitos-de-violencia/': '/servicios/violencia-genero-domestica/',
   '/servicio/delitos-menores/': '/servicios/lesiones-amenazas-delitos-leves/',
   '/servicio/proteccion-de-derechos/': '/servicios/',
-  '/servicio/revision-de-sentencias/': '/servicios/recursos-antecedentes/',
+  '/servicio/revision-de-sentencias/': '/servicios/',
   '/como-saber-si-necesitas-un-abogado-penalista/': '/sobre-raul/',
   '/que-hacer-si-te-ves-envuelto-en-un-proceso-penal/': '/servicios/asistencia-detenido-investigado/',
   '/conocer-tus-derechos-una-herramienta-para-la-vida/': '/blog/te-han-detenido/',
   // Páginas de esta web que se unieron a otra o pasaron al blog.
   '/como-trabajo/': '/sobre-raul/',
   '/te-han-detenido/': '/blog/te-han-detenido/',
+  // La ficha de recursos y antecedentes se retiró del catálogo.
+  '/servicios/recursos-antecedentes/': '/servicios/',
+  // El artículo de juicio rápido se retiró: las citaciones a declarar se explican en asistencia al detenido.
+  '/blog/juicio-rapido/': '/servicios/asistencia-detenido-investigado/',
+  '/juicio-rapido/': '/servicios/asistencia-detenido-investigado/',
 };
 
 describe('vercel.json', () => {

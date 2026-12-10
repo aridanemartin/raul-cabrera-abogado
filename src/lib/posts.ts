@@ -16,5 +16,5 @@ export async function getPublishedPosts(): Promise<Post[]> {
 /** Portada del artículo; sin imagen propia, la portada por defecto (scripts/blog-portada-por-defecto.mjs). */
 export function coverOf(post: Post): { src: ImageMetadata; alt: string; isDefault: boolean } {
   if (post.data.image) return { src: post.data.image, alt: post.data.imageAlt ?? '', isDefault: false };
-  return { src: defaultCover, alt: 'Raúl Cabrera, abogado penalista', isDefault: true };
+  return { src: defaultCover, alt: 'Raúl Cabrera, abogado', isDefault: true };
 }

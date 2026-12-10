@@ -10,6 +10,13 @@ Este documento se actualiza cada vez que hacemos una mejora. No hace falta que l
 
 ## Mejoras hechas
 
+### 10 de diciembre de 2026
+
+- **La web ya no habla solo de urgencias** → La portada mantiene el titular «Abogado en Las Palmas de Gran Canaria», y el texto de debajo dice ahora que asumes causas complejas, como estafas y delitos económicos, tráfico de drogas o delitos sexuales. El botón invita a «Cuéntame tu caso por WhatsApp», y el mensaje que te llega empieza por «tengo una causa abierta», así sabes que no es una guardia.
+- **Portada más directa** → Hemos quitado la franja de urgencia que iba justo debajo de la cabecera: la portada pasa ahora directamente a «En qué puedo ayudarte». El contacto urgente sigue en el botón de WhatsApp de la cabecera y en la banda del final.
+- **Tres áreas nuevas** → Delitos económicos y estafas, tráfico de drogas y delitos contra la libertad sexual tienen su propia página, con las penas actuales del Código Penal y enlaces al BOE. Las de estafas y delitos sexuales tienen dos partes, una para quien está investigado y otra para la víctima, cada una con sus preguntas frecuentes.
+- **Catálogo reordenado** → «Lesiones, amenazas y delitos leves» pasa a llamarse «Lesiones y agresiones» y explica también las lesiones graves. «Recursos y antecedentes» deja de ser un servicio: quien entre por su dirección antigua llega a la página de servicios. El formulario de contacto incluye las áreas nuevas.
+
 ### 22 de noviembre de 2026
 
 - **Menú más corto y claro** → El menú de arriba queda en Servicios, Sobre Raúl, Blog y Contacto, así cabe entero y se lee de un vistazo. «Sobre Raúl» y «Cómo trabajo» son ahora una sola página: quién eres, dónde actúas, cómo llevas un caso paso a paso, el presupuesto por escrito y la justicia gratuita. Quien entre por la dirección antigua de «Cómo trabajo» llega a esta página.
@@ -18,7 +25,7 @@ Este documento se actualiza cada vez que hacemos una mejora. No hace falta que l
 ### 21 de noviembre de 2026
 
 - **Tus fotos en la web** → Quien te busca ve a quién le va a defender antes de escribirte. La portada abre con tu foto profesional, con el titular y el botón de WhatsApp al lado: en el móvil y el portátil sale la del despacho, y en pantallas de ordenador grandes una con fondo liso en la que se te ve de la cabeza al pecho, y no solo la cara. La sección «Por qué conmigo» lleva una foto grande tuya con un libro junto a los cuatro motivos para elegirte. La foto con el cuadro de fondo sale en «Sobre Raúl» y como imagen cuando alguien comparte un enlace de la web por WhatsApp o en redes sociales. Pesan muy poco, así que la web sigue cargando rápido en el móvil.
-- **Tu logo nuevo en la cabecera** → Arriba del todo sale ahora tu logo, con tus iniciales y «Raúl Cabrera · Abogado penalista», en vez de tu nombre escrito. Se ve nítido en cualquier pantalla, en el azul de la web, y al abrir el menú en el móvil, que es azul oscuro, pasa a blanco para que se siga viendo.
+- **Tu logo nuevo en la cabecera** → Arriba del todo sale ahora tu logo, con tus iniciales y «Raúl Cabrera · Abogado», en vez de tu nombre escrito. Se ve nítido en cualquier pantalla, en el azul de la web, y al abrir el menú en el móvil, que es azul oscuro, pasa a blanco para que se siga viendo.
 - **Menú nuevo en el móvil** → El botón de menú es ahora el icono de tres rayas. Al tocarlo, el menú se abre a pantalla completa con una animación, con enlaces grandes y fáciles de pulsar y, abajo, el botón de WhatsApp y tu teléfono. En el ordenador el menú no cambia.
 
 ### 11 de noviembre de 2026

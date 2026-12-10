@@ -18,11 +18,11 @@ describe('buildContactMessage', () => {
     expect(
       buildContactMessage({
         nombre: '  Ana  López ',
-        asunto: 'Juicio rápido, alcoholemia o tráfico',
+        asunto: 'Alcoholemia o delito de tráfico',
         urgencia: 'Es urgente (hoy o mañana)',
       }),
     ).toBe(
-      'Hola Raúl, soy Ana López. Te escribo desde tu web por un asunto de: Juicio rápido, alcoholemia o tráfico. Urgencia: Es urgente (hoy o mañana).',
+      'Hola Raúl, soy Ana López. Te escribo desde tu web por un asunto de: Alcoholemia o delito de tráfico. Urgencia: Es urgente (hoy o mañana).',
     );
   });
 

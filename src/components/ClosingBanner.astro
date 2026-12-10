@@ -23,10 +23,10 @@ interface Props {
 
 const {
   location,
-  title = '¿Te han detenido o tienes un juicio rápido?',
+  title = '¿Te han detenido o te han citado a declarar?',
   tone = 'dark',
   photo = portrait,
-  photoAlt = `${SITE.lawyer.fullName}, abogado penalista`,
+  photoAlt = `${SITE.lawyer.fullName}, abogado`,
   photoPosition = { mobile: '78% 15%', desktop: '85% 20%' },
 } = Astro.props;
 const headingId = `cierre-${location}`;
@@ -48,7 +48,7 @@ const headingId = `cierre-${location}`;
   />
   <div class="container inner">
     <h2 id={headingId}>{title}</h2>
-    <p>Cuéntame qué ha pasado y te digo qué podemos hacer. Hablas siempre conmigo.</p>
+    <p>Exponme tu caso y estudiaremos las opciones disponibles en tu procedimiento.</p>
     <div class="actions">
       <a class="btn btn--primary" href={buildWhatsAppUrl(DEFAULT_WHATSAPP_TEXT)} data-lead="whatsapp" data-lead-location={location}>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5Z"></path></svg>

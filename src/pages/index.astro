@@ -12,6 +12,7 @@ import heroPhoto from '../assets/raul-cabrera-portada.jpg';
 import heroPhotoWide from '../assets/raul-cabrera-portada-ancha.jpg';
 import whyPhoto from '../assets/raul-cabrera-por-que.jpg';
 import { SERVICE_ICONS } from '../lib/service-icons';
+import { CAUSA_WHATSAPP_TEXT } from '../lib/whatsapp';
 
 const services = (await getCollection('servicios')).sort((a, b) => a.data.order - b.data.order);
 
@@ -35,16 +36,20 @@ const heroFallback = await getImage({ src: heroPhoto, format: 'jpg', widths: her
 
 const steps = [
   {
-    title: 'Me escribes o me llamas',
-    text: 'Por WhatsApp o por teléfono. Me cuentas en pocas líneas qué ha pasado y cuándo es la próxima cita con el juzgado, si la hay.',
+    title: 'Concertamos una cita',
+    text: 'Contacta conmigo por WhatsApp o por teléfono y fijamos una reunión para que me expongas lo ocurrido.',
   },
   {
-    title: 'Te explico qué puede pasar',
-    text: 'Con palabras claras: qué te juegas, qué opciones tienes y cuánto costará. El presupuesto te lo doy siempre por escrito antes de empezar.',
+    title: 'Analizamos tu caso pormenorizadamente',
+    text: 'Estudio con detalle la citación, el atestado o la denuncia y valoro con claridad su gravedad, las opciones disponibles y los riesgos existentes.',
   },
   {
-    title: 'Te acompaño hasta el final',
-    text: 'Desde la comisaría o la primera citación hasta la sentencia y, si hace falta, el recurso. Siempre hablas conmigo.',
+    title: 'Diseñamos una estrategia adaptada a tu caso',
+    text: 'Definimos la línea de defensa más conveniente para tus intereses, valorando cada alternativa antes de tomar una decisión.',
+  },
+  {
+    title: 'Te acompaño durante todo el procedimiento',
+    text: 'Intervengo en las distintas fases del procedimiento, desde la comisaría o la primera citación hasta el juicio, y te informo de cada resolución relevante.',
   },
 ];
 
@@ -56,26 +61,31 @@ const reasons = [
     icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
   },
   {
-    title: 'En todas las islas',
-    text: 'Llevo asuntos en todo el archipiélago, no solo en Las Palmas de Gran Canaria.',
+    title: 'Canarias y península',
+    text: 'Llevo asuntos en cualquiera de las islas y también en juzgados de la península.',
     icon: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
   },
   {
-    title: 'Trato directo',
-    text: 'Tu caso lo llevo yo, de principio a fin, y hablas siempre conmigo.',
-    icon: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    title: 'Estudio del caso',
+    text: 'Estudiamos tu caso pormenorizadamente.',
+    icon: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
   },
   {
-    title: 'Sin sorpresas',
-    text: 'Antes de empezar sabes qué vamos a hacer y cuánto va a costar, por escrito.',
-    icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+    title: 'Estrategia a medida',
+    text: 'Diseñamos la estrategia más adecuada para tu procedimiento.',
+    icon: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  },
+  {
+    title: 'Secreto profesional',
+    text: 'Todo lo que me confíes queda protegido por el secreto profesional y se trata con absoluta discreción.',
+    icon: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   },
 ];
 ---
 
 <BaseLayout
-  title="Abogado penalista en Las Palmas de Gran Canaria | Raúl Cabrera"
-  description="Raúl Cabrera Santana, abogado penalista colegiado en Las Palmas. Defensa penal desde la comisaría hasta la sentencia. Escríbeme por WhatsApp."
+  title="Abogado en Las Palmas de Gran Canaria | Raúl Cabrera"
+  description="Raúl Cabrera Santana, abogado colegiado en Las Palmas. Defensa penal desde la comisaría hasta la sentencia. Contacto directo por WhatsApp o teléfono."
 >
   <section class="hero">
     <div class="hero-media">
@@ -87,7 +97,7 @@ const reasons = [
           sizes="100vw"
           width={heroPhoto.width}
           height={heroPhoto.height}
-          alt="Raúl Cabrera Santana, abogado penalista en Las Palmas de Gran Canaria"
+          alt="Raúl Cabrera Santana, abogado en Las Palmas de Gran Canaria"
           loading="eager"
           decoding="sync"
           fetchpriority="high"
@@ -96,11 +106,17 @@ const reasons = [
     </div>
     <div class="container hero-text">
       <p class="eyebrow">Las Palmas de Gran Canaria · Todas las islas</p>
-      <h1>Abogado penalista en Las Palmas de Gran Canaria</h1>
+      <h1>Abogado en Las Palmas de Gran Canaria</h1>
       <p class="lead">
-        Defensa penal urgente en comisaría, juzgados y juicios rápidos. Protejo tus derechos desde el primer minuto con una estrategia clara.
+        Asumo causas penales complejas, como estafas y delitos económicos, tráfico de drogas o delitos sexuales, con una estrategia trabajada desde la instrucción hasta la sentencia.
       </p>
-      <UrgencyCard location="hero" />
+      <UrgencyCard
+        location="hero"
+        label="Contacto"
+        title="¿Tienes una causa penal abierta?"
+        message={CAUSA_WHATSAPP_TEXT}
+        buttonLabel="Cuéntame tu caso por WhatsApp"
+      />
       <TrustStrip />
     </div>
   </section>
@@ -109,7 +125,7 @@ const reasons = [
     <div class="container services">
       <div class="services-head">
         <h2 id="servicios">En qué puedo ayudarte</h2>
-        <p>Elige lo que te ha pasado y te explico qué puede ocurrir y qué hacer ahora.</p>
+        <p>Selecciona tu situación para conocer qué puede ocurrir y cómo conviene actuar.</p>
       </div>
       <ul class="service-list">
         {
@@ -139,7 +155,7 @@ const reasons = [
     <div class="container">
       <div class="steps-head">
         <h2 id="como-trabajo">Cómo trabajo</h2>
-        <p>Tres pasos, sin letra pequeña. Desde el primer mensaje sabes qué está pasando y cuánto va a costar.</p>
+        <p>Un método de trabajo en cuatro pasos, tanto en la defensa como en la acusación particular.</p>
       </div>
       <ol class="steps">
         {
@@ -166,7 +182,7 @@ const reasons = [
           formats={['avif', 'webp']}
           widths={[360, 540, 720, 1080]}
           sizes="(min-width: 900px) 28rem, calc(100vw - 3rem)"
-          alt="Raúl Cabrera Santana, abogado penalista, consultando un libro"
+          alt="Raúl Cabrera Santana, abogado, consultando un libro"
         />
       </div>
       <div>
@@ -570,8 +586,10 @@ const reasons = [
       justify-self: end;
     }
 
+    /* Cuatro pasos: dos por fila en tableta y los cuatro en línea desde 1100 px. */
     .steps {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--space-6);
       margin-block: var(--space-7) var(--space-5);
     }
 
@@ -583,7 +601,8 @@ const reasons = [
       border-left: 1px solid var(--steps-rule);
     }
 
-    .steps li:first-child {
+    /* En dos columnas, el paso que abre cada fila va sin línea a la izquierda. */
+    .steps li:nth-child(odd) {
       padding-left: 0;
       border-left: 0;
     }
@@ -597,6 +616,17 @@ const reasons = [
 
     .steps h3 {
       padding-top: 0;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .steps li:nth-child(3) {
+      padding-left: var(--space-6);
+      border-left: 1px solid var(--steps-rule);
     }
   }
 

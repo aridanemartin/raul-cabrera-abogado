@@ -1,10 +1,11 @@
 ---
 import type { MarkdownHeading } from 'astro';
-import { Image, getImage } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import UrgencyCard from '../components/UrgencyCard.astro';
 import BlogGrid from '../components/BlogGrid.astro';
+import BlogCover from '../components/BlogCover.astro';
 import { SITE } from '../config/site';
 import { CLUSTERS, formatDate, readingMinutes } from '../lib/blog';
 import { coverOf, type Post } from '../lib/posts';
@@ -68,15 +69,12 @@ const showToc = sections.length >= 3;
       </p>
     </header>
 
-    <Image
-      class="cover"
-      src={cover.src}
-      alt={cover.alt}
+    <BlogCover
+      post={post}
       widths={[480, 800, 1200, 1600]}
       sizes="(min-width: 72rem) 72rem, calc(100vw - 2rem)"
       width={1200}
       height={628}
-      fit="cover"
       loading="eager"
       fetchpriority="high"
     />
@@ -122,7 +120,7 @@ const showToc = sections.length >= 3;
           <p class="note">
             Este artículo explica la ley de forma general y no sustituye a una consulta sobre tu caso concreto.
           </p>
-          <UrgencyCard location="blog" title="¿Te pasa algo parecido? Cuéntamelo" />
+          <UrgencyCard location="blog" title="¿Te encuentras en una situación similar? Consúltame" />
         </footer>
       </div>
     </div>
@@ -160,14 +158,6 @@ const showToc = sections.length >= 3;
   .meta {
     color: var(--color-muted);
     font-size: var(--step--1);
-  }
-
-  .cover {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1.91 / 1;
-    object-fit: cover;
-    border-radius: var(--radius);
   }
 
   .layout {

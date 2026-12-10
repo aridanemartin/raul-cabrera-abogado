@@ -5,15 +5,25 @@ import { DEFAULT_WHATSAPP_TEXT, buildWhatsAppUrl } from '../lib/whatsapp';
 interface Props {
   location?: string;
   title?: string;
+  // Texto precargado en WhatsApp y del botón; por defecto, los de contacto urgente.
+  message?: string;
+  buttonLabel?: string;
+  label?: string;
 }
 
-const { location = 'urgencia', title = '¿Te han detenido o tienes un juicio rápido?' } = Astro.props;
+const {
+  location = 'urgencia',
+  title = '¿Te han detenido o te han citado a declarar?',
+  message = DEFAULT_WHATSAPP_TEXT,
+  buttonLabel = 'Escríbeme por WhatsApp',
+  label = 'Contacto urgente',
+} = Astro.props;
 ---
 
-<aside class="urgency" aria-label="Contacto urgente">
+<aside class="urgency" aria-label={label}>
   <p class="title">{title}</p>
-  <a class="btn btn--primary" href={buildWhatsAppUrl(DEFAULT_WHATSAPP_TEXT)} data-lead="whatsapp" data-lead-location={location}>
-    Escríbeme por WhatsApp
+  <a class="btn btn--primary" href={buildWhatsAppUrl(message)} data-lead="whatsapp" data-lead-location={location}>
+    {buttonLabel}
   </a>
   <p class="alt">
     o llama al <a href={`tel:${SITE.phone.e164}`} data-lead="telefono" data-lead-location={location}>{SITE.phone.display}</a>

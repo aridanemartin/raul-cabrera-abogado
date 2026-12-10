@@ -2,13 +2,15 @@
 interface Props {
   items: { q: string; a: string; link?: { href: string; text: string } }[];
   title?: string;
+  /** Id del título; hace falta uno distinto cuando la página lleva más de un bloque. */
+  id?: string;
 }
 
-const { items, title = 'Preguntas frecuentes' } = Astro.props;
+const { items, title = 'Preguntas frecuentes', id = 'faq-title' } = Astro.props;
 ---
 
-<section class="faq" aria-labelledby="faq-title">
-  <h2 id="faq-title">{title}</h2>
+<section class="faq" aria-labelledby={id}>
+  <h2 id={id}>{title}</h2>
   {
     items.map((item) => (
       <details>

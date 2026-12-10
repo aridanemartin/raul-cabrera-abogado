@@ -167,7 +167,9 @@ describe('todas las páginas', () => {
       else expect(meta('og:image'), page.path).toBe(`${ORIGIN}og-raul-cabrera.jpg`);
       expect(meta('og:image:width'), page.path).toBe('1200');
       expect(meta('og:image:height'), page.path).toBe('630');
-      expect(meta('og:image:alt'), page.path).toContain('Raúl Cabrera');
+      // La portada propia de un artículo no tiene por qué mostrar a Raúl: basta con que describa la imagen.
+      if (isArticle) expect(meta('og:image:alt'), page.path).not.toBe('');
+      else expect(meta('og:image:alt'), page.path).toContain('Raúl Cabrera');
     }
     expect(existsSync(join(DIST, 'og-raul-cabrera.jpg'))).toBe(true);
   });
@@ -209,7 +211,7 @@ describe('todas las páginas', () => {
       expect(logo, page.path).not.toBeNull();
       // El logo da nombre al enlace.
       expect(logo!.getAttribute('role'), page.path).toBe('img');
-      expect(logo!.getAttribute('aria-label'), page.path).toBe('Raúl Cabrera, abogado penalista');
+      expect(logo!.getAttribute('aria-label'), page.path).toBe('Raúl Cabrera, abogado');
       // Toma el color del texto: azul en la barra blanca y blanco con el menú abierto.
       expect(logo!.querySelector('path')?.getAttribute('fill'), page.path).toBe('currentColor');
       expect(page.root.querySelector('header a.brand img'), page.path).toBeNull();
@@ -302,7 +304,7 @@ describe('archivos para buscadores e IA', () => {
 
   it('llms.txt presenta a Raúl con su colegiación', () => {
     const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8');
-    expect(llms.startsWith('# Raúl Cabrera Santana — Abogado penalista en Las Palmas de Gran Canaria')).toBe(true);
+    expect(llms.startsWith('# Raúl Cabrera Santana — Abogado en Las Palmas de Gran Canaria')).toBe(true);
     expect(llms).toMatch(/^> .*6555/m);
     expect(llms).not.toContain('Santana Cabrera');
   });
@@ -310,12 +312,17 @@ describe('archivos para buscadores e IA', () => {
 
 const SERVICES = [
   '/servicios/asistencia-detenido-investigado/',
-  '/servicios/alcoholemia-delitos-trafico/',
+  '/servicios/delitos-economicos-estafas/',
+  '/servicios/trafico-drogas/',
+  '/servicios/delitos-libertad-sexual/',
   '/servicios/violencia-genero-domestica/',
   '/servicios/lesiones-amenazas-delitos-leves/',
+  '/servicios/alcoholemia-delitos-trafico/',
   '/servicios/acusacion-particular/',
-  '/servicios/recursos-antecedentes/',
 ];
+
+// Áreas de doble lado: una entrada para el investigado y otra para la víctima.
+const DOBLE_LADO = ['/servicios/delitos-economicos-estafas/', '/servicios/delitos-libertad-sexual/'];
 
 const byPath = (path: string) => pages.find((p) => p.path === path);
 
@@ -338,21 +345,56 @@ describe('páginas de servicio', () => {
     expect(words, `${path}: ${words} palabras`).toBeGreaterThanOrEqual(600);
   });
 
-  it('el índice de servicios enlaza a las seis páginas', () => {
+  it('el índice de servicios enlaza a todas las áreas', () => {
     const index = byPath('/servicios/');
     expect(index).toBeDefined();
     const hrefs = index!.root.querySelectorAll('main a').map((a) => a.getAttribute('href'));
     for (const path of SERVICES) expect(hrefs).toContain(path);
+  });
+
+  it('recursos y antecedentes ya no es un área de actuación', () => {
+    expect(byPath('/servicios/recursos-antecedentes/')).toBeUndefined();
+    for (const page of pages) {
+      expect(page.html, page.path).not.toContain('/servicios/recursos-antecedentes/');
+    }
+  });
+
+  it.each(DOBLE_LADO)('%s abre con dos entradas que llevan a su mitad de la página', (path) => {
+    const page = byPath(path)!;
+    const links = page.root.querySelectorAll('main nav.entradas a').map((a) => a.getAttribute('href'));
+    expect(links).toEqual(['#investigado', '#victima']);
+    const body = page.root.querySelector('[data-service-body]')!;
+    for (const id of ['investigado', 'victima']) {
+      expect(body.querySelector(`h2#${id}`), `${path}: falta la mitad «${id}»`).not.toBeNull();
+      expect(page.root.querySelector(`#faq-${id}`), `${path}: faltan las preguntas de «${id}»`).not.toBeNull();
+    }
+  });
+
+  it('las causas complejas invitan a contar la causa, no a una urgencia', () => {
+    for (const path of ['/servicios/trafico-drogas/', ...DOBLE_LADO]) {
+      const cta = byPath(path)!.root.querySelector('main .side a[data-lead="whatsapp"]')!;
+      expect(cta.textContent.trim(), path).toBe('Cuéntame tu caso por WhatsApp');
+    }
   });
 });
 
 describe('portada y urgencias', () => {
   it('la portada lleva el H1 y la entradilla exactos', () => {
     const home = byPath('/')!;
-    expect(home.root.querySelector('h1')!.textContent.trim()).toBe('Abogado penalista en Las Palmas de Gran Canaria');
+    expect(home.root.querySelector('h1')!.textContent.trim()).toBe('Abogado en Las Palmas de Gran Canaria');
     expect(visibleText(home)).toContain(
-      'Defensa penal desde la comisaría hasta la sentencia. Te explico qué va a pasar y qué podemos hacer.',
+      'Asumo causas penales complejas, como estafas y delitos económicos, tráfico de drogas o delitos sexuales,',
     );
+  });
+
+  it('el hero invita a contar una causa abierta, sin franja de urgencia debajo', () => {
+    const main = byPath('/')!.root.querySelector('main')!;
+    const heroCta = main.querySelector('.hero a[data-lead="whatsapp"]')!;
+    expect(heroCta.textContent.trim()).toBe('Cuéntame tu caso por WhatsApp');
+    expect(decodeURIComponent(heroCta.getAttribute('href')!)).toContain('tengo una causa abierta');
+    const afterHero = main.querySelector('.hero + section');
+    expect(afterHero?.getAttribute('aria-labelledby'), 'tras el hero van los servicios').toBe('servicios');
+    expect(afterHero?.querySelector('.urgency') ?? null, 'la franja de urgencia sobra bajo el hero').toBeNull();
   });
 
   it('la portada abre con la foto de Raúl a todo lo ancho, cargada con prioridad', () => {
@@ -377,7 +419,7 @@ describe('portada y urgencias', () => {
     expect(hero!.querySelector('.portrait'), 'el retrato redondo sobra en la cabecera').toBeNull();
   });
 
-  it('«Por qué conmigo» muestra la foto grande de Raúl, sin círculo, junto a los cuatro motivos', () => {
+  it('«Por qué conmigo» muestra la foto grande de Raúl, sin círculo, junto a los cinco motivos', () => {
     const section = byPath('/')!.root.querySelector('main section[aria-labelledby="por-que"]')!;
     const picture = section.querySelector('picture');
     expect(picture, 'la sección no tiene foto').toBeTruthy();
@@ -385,12 +427,12 @@ describe('portada y urgencias', () => {
     expect(picture!.querySelector('img')!.getAttribute('alt')).toContain('Raúl Cabrera');
     expect(section.querySelector('.portrait'), 'la foto ya no va en un círculo').toBeNull();
     const reasons = section.querySelectorAll('ul li').map((li) => li.textContent.replace(/\s+/g, ' '));
-    expect(reasons).toHaveLength(4);
-    expect(reasons.join(' ')).toMatch(/2018.*6555.*todas las islas.*Trato directo.*por escrito/);
+    expect(reasons).toHaveLength(5);
+    expect(reasons.join(' ')).toMatch(/2018.*6555.*cualquiera de las islas.*pormenorizadamente.*estrategia más adecuada.*Secreto profesional/);
     expect(section.querySelector('a[href="/sobre-raul/"]')).not.toBeNull();
   });
 
-  it('la portada cierra con la banda de contacto, sin formulario, y enlaza a los seis servicios', () => {
+  it('la portada cierra con la banda de contacto, sin formulario, y enlaza a todas las áreas', () => {
     const home = byPath('/')!;
     expect(home.root.querySelector('main form[data-contact-form]')).toBeNull();
     expect(home.root.querySelector('#contacto')).toBeNull();
@@ -398,7 +440,7 @@ describe('portada y urgencias', () => {
     for (const path of SERVICES) expect(hrefs).toContain(path);
   });
 
-  it.each(['/blog/te-han-detenido/', '/blog/juicio-rapido/'])('%s enlaza al BOE y ofrece WhatsApp antes del primer h2', (path) => {
+  it.each(['/blog/te-han-detenido/'])('%s enlaza al BOE y ofrece WhatsApp antes del primer h2', (path) => {
     const page = byPath(path);
     expect(page, path).toBeDefined();
     expect(page!.root.querySelectorAll('main a[href^="https://www.boe.es/"]').length).toBeGreaterThan(0);
@@ -411,18 +453,18 @@ describe('portada y urgencias', () => {
 });
 
 describe('banda de contacto final', () => {
-  // En la portada va la versión clara: las reseñas de encima ya son oscuras.
+  // Todas usan la versión clara, con la foto de la consulta.
   it.each([
     ['/', 'closing--light'],
-    ['/sobre-raul/', 'closing--dark'],
-    ['/servicios/', 'closing--dark'],
+    ['/sobre-raul/', 'closing--light'],
+    ['/servicios/', 'closing--light'],
   ])('%s termina con la banda de contacto pegada al pie, con WhatsApp y teléfono', (path, tone) => {
     const main = byPath(path)!.root.querySelector('main')!;
     const last = main.childNodes.filter((node) => 'tagName' in node).at(-1) as ReturnType<typeof main.querySelector>;
     expect(last?.classList.contains('closing'), path).toBe(true);
     expect(last?.classList.contains('joins-footer'), path).toBe(true);
     expect(last?.classList.contains(tone), path).toBe(true);
-    expect(last?.querySelector('h2')?.textContent.trim(), path).toBe('¿Te han detenido o tienes un juicio rápido?');
+    expect(last?.querySelector('h2')?.textContent.trim(), path).toBe('¿Te han detenido o te han citado a declarar?');
     expect(last?.querySelector('a[href^="https://wa.me/"][data-lead="whatsapp"]'), path).not.toBeNull();
     expect(last?.querySelector('a[href^="tel:"][data-lead="telefono"]'), path).not.toBeNull();
   });
@@ -444,10 +486,14 @@ describe('blog', () => {
     expect(byPath('/blog/')!.root.querySelectorAll('a[href*="maqueta"]')).toHaveLength(0);
   });
 
-  it('un artículo sin portada propia usa la portada por defecto, también al compartirlo', () => {
-    const post = byPath('/blog/te-han-detenido/')!;
-    const cover = post.root.querySelector('article img.cover');
-    expect(cover?.getAttribute('src')).toMatch(/blog-portada-por-defecto/);
+  it('un artículo sin portada propia usa la portada por defecto, también al compartirlo', (ctx) => {
+    // Hoy todos los artículos tienen portada propia; la prueba vuelve sola cuando alguno no la tenga.
+    const post = pages.find(
+      (page) =>
+        page.path.startsWith('/blog/') &&
+        /blog-portada-por-defecto/.test(page.root.querySelector('article img.cover')?.getAttribute('src') ?? ''),
+    );
+    if (!post) return ctx.skip();
     const og = post.root.querySelector('meta[property="og:image"]')?.getAttribute('content');
     expect(og).toMatch(/^https:\/\/raulcabreraabogado\.com\/.*blog-portada-por-defecto.*\.jpg$/);
   });
@@ -510,15 +556,6 @@ describe('páginas legales', () => {
 });
 
 describe('textos legales revisados', () => {
-  it('juicio rápido: nombra el robo de uso de vehículos y condiciona la suspensión de la pena', () => {
-    const text = visibleText(byPath('/blog/juicio-rapido/')!);
-    expect(text).toContain('hurto y robo de uso de vehículos');
-    expect(text).not.toContain('hurto o robo de vehículos');
-    expect(text).not.toContain('puede suspenderla en el mismo acto, y basta');
-    expect(text).toContain('si se cumplen los requisitos del Código Penal');
-    expect(text).toContain('que sea la primera vez que delinques y que la condena no pase de dos años');
-  });
-
   it('violencia de género: separa la Sección de Violencia sobre la Mujer de la violencia doméstica', () => {
     const text = visibleText(byPath('/servicios/violencia-genero-domestica/')!);
     expect(text).not.toContain('estos asuntos los lleva la Sección de Violencia sobre la Mujer');
@@ -547,15 +584,14 @@ describe('páginas de confianza, contacto y 404', () => {
     expect(page.root.querySelectorAll('iframe')).toHaveLength(0);
   });
 
-  it('sobre Raúl explica también cómo trabaja: los pasos, la hoja de encargo y la justicia gratuita', () => {
+  it('sobre Raúl explica también cómo trabaja: los pasos, sin presupuestos ni justicia gratuita', () => {
     const page = byPath('/sobre-raul/')!;
     const text = visibleText(page);
-    expect(text).toContain('hoja de encargo');
-    expect(text).toContain('justicia gratuita');
-    // Otras páginas enlazan directamente a estas secciones.
-    for (const id of ['como-trabajo', 'presupuesto', 'justicia-gratuita']) {
-      expect(page.root.querySelector(`main h2#${id}`), id).not.toBeNull();
-    }
+    expect(text).not.toMatch(/presupuesto|cuánto va a costar/i);
+    expect(text).not.toContain('justicia gratuita');
+    // Otras páginas enlazan directamente a esta sección.
+    expect(page.root.querySelector('main h2#como-trabajo'), 'como-trabajo').not.toBeNull();
+    expect(page.root.querySelector('main h2#justicia-gratuita'), 'la sección de justicia gratuita se ha eliminado').toBeNull();
     expect(byPath('/como-trabajo/'), 'cómo trabajo ya no es una página aparte').toBeUndefined();
   });
 

@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
+import BlogCover from './BlogCover.astro';
 import { CLUSTERS, formatDate, readingMinutes } from '../lib/blog';
-import { coverOf, type Post } from '../lib/posts';
+import type { Post } from '../lib/posts';
 
 interface Props {
   post: Post;
@@ -12,20 +12,17 @@ interface Props {
 const { post, headingLevel = 2 } = Astro.props;
 const { data } = post;
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
-const cover = coverOf(post);
 ---
 
 <li class="card" data-cluster={data.cluster}>
   <!-- Decorativa: el título de al lado ya dice de qué va. -->
-  <Image
-    class="cover"
-    src={cover.src}
+  <BlogCover
+    post={post}
     alt=""
     widths={[400, 640, 800]}
     sizes="(min-width: 900px) 22rem, (min-width: 600px) 50vw, 100vw"
     width={800}
     height={419}
-    fit="cover"
   />
   <p class="eyebrow">{CLUSTERS[data.cluster]}</p>
   <Heading class="title"><a href={`/blog/${post.id}/`}>{data.h1}</a></Heading>
@@ -47,14 +44,6 @@ const cover = coverOf(post);
   /* El filtro por tema oculta tarjetas con `hidden`; sin esto, display: grid lo anularía. */
   .card[hidden] {
     display: none;
-  }
-
-  .cover {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1.91 / 1;
-    object-fit: cover;
-    border-radius: var(--radius);
   }
 
   .title {

@@ -1,14 +1,17 @@
 ---
-title: 'Lesiones, amenazas y delitos leves en Las Palmas | Raúl Cabrera'
-description: 'Denuncias por lesiones, amenazas, coacciones o hurto: qué penas prevé el Código Penal, cómo es el juicio por delito leve y qué cambia con la multirreincidencia.'
-h1: 'Lesiones, amenazas y delitos leves'
-cardTitle: 'Lesiones, amenazas y delitos leves'
-summary: 'Una pelea, una discusión que acaba en denuncia o un hurto de poco valor suelen terminar en un juicio rápido o en un juicio por delito leve. Te explico qué puede pasar, incluido lo que cambió en abril de 2026 para quien ya tiene antecedentes.'
-cardHook: 'Peleas, discusiones o hurtos que acaban en juicio.'
-order: 4
+title: 'Lesiones y agresiones en Las Palmas | Raúl Cabrera'
+description: 'Denuncias por agresiones y lesiones, de las leves a las graves, amenazas o coacciones: qué penas prevé el Código Penal y cómo preparo tu defensa en Las Palmas.'
+h1: 'Lesiones y agresiones'
+cardTitle: 'Lesiones y agresiones'
+summary: 'Una pelea, una agresión con lesiones o una discusión que acaba en denuncia pueden terminar en un juicio por delito leve o, si las lesiones son graves, en una causa con penas de varios años de prisión. Aquí se detalla qué puede ocurrir en cada caso, incluido lo que cambió en abril de 2026 para quien ya tiene antecedentes.'
+cardHook: 'Agresiones y peleas: de la lesión leve a la grave.'
+order: 6
+tipo: urgente
 legalRefs:
   - label: 'Código Penal, artículo 147 (lesiones)'
     url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a147'
+  - label: 'Código Penal, artículos 148 a 150 (lesiones agravadas y graves)'
+    url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a148'
   - label: 'Código Penal, artículos 169 y 171 (amenazas)'
     url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a169'
   - label: 'Código Penal, artículo 172 (coacciones)'
@@ -47,6 +50,16 @@ Si la persona afectada es tu pareja, tu expareja o un familiar, las reglas cambi
 
 Para las lesiones leves, el hurto flagrante, las amenazas, las coacciones y las injurias leves, la policía cita de inmediato a todas las partes ante el juzgado de guardia. Se te informa por escrito de los hechos y de tu derecho a ir con abogado ([art. 962 de la Ley de Enjuiciamiento Criminal][lecrim962]). Si hay condena, se puede recurrir en el plazo de **cinco días** ([art. 976][lecrim976]).
 
+### Cuando las lesiones son graves
+
+No todas las agresiones acaban en un juicio rápido. Cuando el resultado o la forma de la agresión son graves, el asunto pasa por una instrucción completa y las penas suben de forma notable:
+
+- **Lesiones agravadas.** Si se usaron armas u objetos peligrosos, hubo ensañamiento o alevosía, o la víctima es menor de catorce años o una persona especialmente vulnerable, la pena puede llegar a prisión de dos a cinco años ([art. 148][cp148]).
+- **Pérdida de un órgano o miembro no principal, o una deformidad.** Prisión de tres a seis años ([art. 150][cp150]).
+- **Pérdida o inutilidad de un órgano o miembro principal, de un sentido, o una grave enfermedad física o psíquica.** Prisión de seis a doce años ([art. 149][cp149]).
+
+En estos casos el informe del médico forense sobre las secuelas suele decidir la calificación, y discutirlo con un perito propio puede cambiar la pena de forma sustancial. Si te acusan de unas lesiones graves, o eres tú quien las ha sufrido, conviene que el abogado intervenga desde el principio de la instrucción, no solo en el juicio.
+
 ### Lo que cambió en abril de 2026: la multirreincidencia
 
 La [Ley Orgánica 1/2026][lo1-2026], en vigor desde el 10 de abril de 2026, endurece el castigo a quien acumula condenas:
@@ -66,7 +79,7 @@ El juicio es corto y se decide casi todo ese mismo día, así que conviene llega
 1. **Reviso el parte médico.** La diferencia entre primera asistencia y tratamiento médico cambia la pena de forma importante.
 2. **Reviso tus antecedentes.** Muchas veces hay antecedentes que ya deberían estar cancelados y que no pueden tenerse en cuenta.
 3. **Reúno pruebas.** Testigos, mensajes, grabaciones y partes médicos de ambas partes.
-4. **Valoramos un acuerdo o el juicio.** Te explico lo que te juegas en cada caso y decides con información.
+4. **Valoramos un acuerdo o el juicio.** Analizamos las consecuencias de cada alternativa para que decidas con información.
 5. **Si tú eres la víctima**, también puedo ayudarte a denunciar y a personarte en el proceso como [acusación particular](/servicios/acusacion-particular/).
 
 ## En Las Palmas
@@ -75,6 +88,9 @@ En Las Palmas de Gran Canaria, los juicios por delito leve se celebran ante el j
 
 [cp22]: https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a22
 [cp147]: https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a147
+[cp148]: https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a148
+[cp149]: https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a149
+[cp150]: https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a150
 [cp169]: https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a169
 [cp171]: https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a171
 [cp172]: https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a172

@@ -51,11 +51,11 @@ export const SITE = {
     path: '/og-raul-cabrera.jpg',
     width: 1200,
     height: 630,
-    alt: 'Raúl Cabrera Santana, abogado penalista, en su despacho de Las Palmas de Gran Canaria',
+    alt: 'Raúl Cabrera Santana, abogado, en su despacho de Las Palmas de Gran Canaria',
   },
   nav: [
     { label: 'Servicios', href: '/servicios/' },
-    { label: 'Sobre Raúl', href: '/sobre-raul/' },
+    { label: 'Sobre mí', href: '/sobre-raul/' },
     { label: 'Blog', href: '/blog/' },
     { label: 'Contacto', href: '/contacto/' },
   ] as NavItem[],
